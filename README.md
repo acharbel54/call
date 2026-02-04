@@ -1,360 +1,243 @@
 # Asterisk Call Center Dashboard
 
-A real-time web dashboard for monitoring Asterisk call center operations with live updates, queue statistics, and agent status tracking.
+A **demo-ready** real-time web dashboard for monitoring Asterisk call center operations with live updates, queue statistics, and agent status tracking. Optimized for impressive live presentations and demonstrations.
 
-## Features
+## ✨ Demo Features
 
-- Real-time call monitoring with Socket.io
-- Live queue statistics for multiple departments (Sales, Support, Accounting)
-- Agent status tracking and availability
-- Active calls and queued calls display
-- Average wait time calculation
-- Live charts and visualizations using Chart.js
-- Database persistence with Supabase
-- Simulation mode for testing without Asterisk
+### 🎬 Presentation Ready
+- **One-command launch**: `npm run start`
+- **Automated demo simulation**: `npm run demo`
+- **Quick reset functionality**: Reset button in UI
+- **Professional animations**: Smooth counters and transitions
+- **Dark/Light theme toggle**: Modern, accessible design
 
-## Tech Stack
+### 🚀 Live Demo Controls
+- **Simulate Call**: Generate individual incoming calls
+- **Multi-Call**: Simulate multiple calls at once
+- **Reset Simulation**: Clear demo data instantly
+- **Real-time Updates**: No page refresh needed
 
-### Backend
-- Node.js with Express
-- Socket.io for real-time updates
-- Asterisk Manager Interface (AMI) integration
-- Supabase for data persistence
+### 🎨 Visual Enhancements
+- **Animated counters**: Numbers animate when changing
+- **Status indicators**: Pulsing dots for agent availability  
+- **Live timers**: Real-time call duration tracking
+- **Hover effects**: Interactive card animations
+- **Color-coded queues**: Intuitive visual organization
 
-### Frontend
-- React with TypeScript
-- Tailwind CSS for styling
-- Chart.js for data visualization
-- Socket.io client for real-time updates
-- Lucide React for icons
+## 🚀 Quick Demo Start
 
-## Prerequisites
-
-- Node.js 18+ and npm
-- Supabase account (free tier works)
-- Asterisk PBX with AMI enabled (optional - simulation mode available)
-
-## Installation
-
-### 1. Clone and Install Dependencies
-
+### Option 1: Complete Demo Setup
 ```bash
-npm install
+npm run start
+```
+This launches both backend and frontend, then visit http://localhost:5173
+
+### Option 2: Automated Call Simulation
+```bash
+# Terminal 1: Start servers
+npm run start
+
+# Terminal 2: Run demo simulation
+npm run demo
 ```
 
-### 2. Configure Environment Variables
-
-Create a `.env` file in the project root (copy from `.env.example`):
-
+### Option 3: Quick 3-Call Demo
 ```bash
-cp .env.example .env
+npm run demo:quick
 ```
 
-Edit `.env` with your configuration:
+## 📊 Demo Scenarios
 
-```env
-# Supabase Configuration
-VITE_SUPABASE_URL=your_supabase_project_url
-VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+### 5-Step Presentation Flow
+1. **Empty Dashboard**: Show clean, professional interface
+2. **Incoming Calls**: Simulate calls with live updates
+3. **Agent Responses**: Watch agents answer and status changes
+4. **Call Completion**: See metrics update in real-time
+5. **Reset & Repeat**: Quick reset for multiple demos
 
-# Backend Server
-PORT=3001
-CLIENT_URL=http://localhost:5173
+See [DEMO_GUIDE.md](DEMO_GUIDE.md) for detailed presentation instructions.
 
-# Asterisk AMI (set AMI_ENABLED=false for simulation mode)
-AMI_HOST=localhost
-AMI_PORT=5038
-AMI_USERNAME=dashboard
-AMI_PASSWORD=your_secure_password
-AMI_ENABLED=false
+## 🛠️ New API Endpoints
 
-# Frontend API URLs
-VITE_API_URL=http://localhost:3001
-VITE_SOCKET_URL=http://localhost:3001
+### Simulation Control
+- `POST /api/simulate-all` - Simulate multiple calls at once
+- `GET /api/agent-summary` - Get detailed agent statistics  
+- `POST /api/reset-simulation` - Clear all simulation data
+
+### Enhanced Logging
+All endpoints now include detailed console logging with emojis for easy monitoring during demos.
+
+## 🎯 Tech Stack Enhancements
+
+### Frontend Improvements
+- **React 18** with TypeScript
+- **Animated components** with smooth transitions
+- **Theme switching** (Dark/Light mode)
+- **Real-time Socket.io** updates
+- **Tailwind CSS** with custom animations
+- **Chart.js** with enhanced styling
+
+### Backend Optimizations  
+- **Express + Socket.io** for real-time updates
+- **Enhanced error handling** with detailed logging
+- **Simulation endpoints** for demo purposes
+- **Supabase integration** with test data
+- **Asterisk AMI** support (optional)
+
+## 📁 Project Structure
+
+```
+├── src/
+│   ├── components/
+│   │   ├── Dashboard.tsx        # Main dashboard with theme support
+│   │   ├── StatsCard.tsx        # Animated metric cards
+│   │   ├── QueueChart.tsx       # Enhanced bar chart
+│   │   ├── AgentList.tsx        # Agent status with animations
+│   │   └── CallList.tsx         # Live call tracking
+│   └── index.css                # Custom animations & themes
+├── server/
+│   └── index.js                 # Enhanced API server
+├── supabase/migrations/         # Database schema + test data
+├── start.sh                     # One-command launcher
+├── simulate-demo.js             # Automated demo script
+├── DEMO_GUIDE.md               # Complete presentation guide
+└── package.json                # Updated with demo scripts
 ```
 
-### 3. Set Up Supabase
+## 🎨 Theme Support
 
-The database schema is automatically created via migration. The following tables are created:
+Toggle between professional dark and light themes:
+- **Dark Mode**: Modern glass-morphism with gradients
+- **Light Mode**: Clean, accessible design
+- **Smooth transitions**: Animated theme switching
+- **Consistent branding**: Professional appearance in both modes
 
-- **agents**: Agent information and status
-- **calls**: Call records and history
-- **queue_stats**: Aggregated queue statistics
+## 📊 Enhanced Metrics
 
-Sample agents are automatically inserted.
+### Real-time Statistics
+- **Active Calls**: Live count with animations
+- **Queue Depth**: Real-time waiting calls
+- **Average Wait Time**: Calculated live
+- **Agent Status**: Animated availability indicators
 
-### 4. Configure Asterisk AMI (Optional)
+### Visual Improvements
+- **Color-coded queues**: Sales (Blue), Support (Green), Accounting (Purple)
+- **Status animations**: Pulsing available, ping for busy
+- **Live timers**: Real-time call duration tracking
+- **Smooth charts**: Enhanced Chart.js styling
 
-If connecting to a real Asterisk server, follow the configuration guide in `asterisk-ami-config.md`.
+## 🔧 Demo Scripts
 
-For testing, leave `AMI_ENABLED=false` to use simulation mode.
-
-## Running the Application
-
-### Development Mode
-
-You need to run both the backend server and frontend development server:
-
-**Terminal 1 - Backend Server:**
+### Available Commands
 ```bash
-npm run server
+npm run start          # Launch complete demo environment
+npm run demo           # Run full 8-call simulation
+npm run demo:quick     # Quick 3-call demo
+npm run demo:reset     # Reset simulation data
+npm run server         # Backend only
+npm run dev            # Frontend only
 ```
 
-**Terminal 2 - Frontend Dev Server:**
+### Manual API Testing
 ```bash
-npm run dev
-```
-
-The dashboard will be available at `http://localhost:5173`
-
-### Production Build
-
-```bash
-npm run build
-npm run preview
-```
-
-## Testing with Simulation Mode
-
-When `AMI_ENABLED=false`, you can use the API endpoints to simulate calls:
-
-### Simulate Incoming Call
-
-```bash
+# Simulate single call
 curl -X POST http://localhost:3001/api/simulate-call \
   -H "Content-Type: application/json" \
   -d '{"queue": "Sales", "callerNumber": "555-1234"}'
-```
 
-Response:
-```json
-{"success": true, "callId": "SIM-1234567890-abc123"}
-```
-
-### Simulate Agent Answering
-
-```bash
-curl -X POST http://localhost:3001/api/simulate-answer \
+# Simulate multiple calls
+curl -X POST http://localhost:3001/api/simulate-all \
   -H "Content-Type: application/json" \
-  -d '{"callId": "SIM-1234567890-abc123", "agentExtension": "101"}'
+  -d '{"count": 5}'
+
+# Get agent summary
+curl http://localhost:3001/api/agent-summary
 ```
 
-### Simulate Call Hangup
+## 🎬 Presentation Tips
 
+### For Live Demos
+- Use `npm run start` for reliable one-command setup
+- Practice the 5-step demo flow beforehand
+- Keep the demo guide handy for talking points
+- Use the reset button between demo runs
+
+### Key Selling Points
+- **Real-time updates** without page refresh
+- **Professional design** that agents want to use
+- **Scalable architecture** for growing call centers
+- **Easy integration** with existing Asterisk systems
+
+## 🔍 Monitoring & Debugging
+
+### Enhanced Logging
+The server now provides detailed console output:
+- 📞 Call events with emojis
+- 👤 Agent status changes
+- 📊 Statistics updates
+- ❌ Error handling with context
+
+### Health Checks
 ```bash
-curl -X POST http://localhost:3001/api/simulate-hangup \
-  -H "Content-Type: application/json" \
-  -d '{"callId": "SIM-1234567890-abc123"}'
+curl http://localhost:3001/api/health
 ```
 
-## Dashboard Features
+## 🚀 Production Deployment
 
-### Stats Cards
-- **Active Calls**: Number of calls currently being handled by agents
-- **Calls in Queue**: Number of calls waiting for an agent
-- **Avg Wait Time**: Average time callers spend waiting
-- **Total Calls**: Total number of calls received
+### Environment Setup
+1. Configure production Supabase credentials
+2. Set up proper Asterisk AMI security
+3. Use process manager (PM2, systemd)
+4. Configure reverse proxy (nginx)
+5. Enable HTTPS/WSS for Socket.io
 
-### Queue Statistics Chart
-Real-time bar chart showing:
-- Answered calls per queue
-- Calls currently in queue
-- Abandoned calls per queue
+### Performance Optimizations
+- Optimized animations for smooth 60fps
+- Efficient Socket.io event handling
+- Minimal re-renders with React optimization
+- Compressed assets and lazy loading
 
-### Agent Status
-Live list of all agents showing:
-- Agent name and extension
-- Current status (Available, Busy, Paused, Unavailable)
-- Visual status indicators
+## 📈 What's New in This Version
 
-### Call Lists
-- **Active Calls**: Calls currently being handled with agent info
-- **Calls in Queue**: Waiting calls with wait time and position
+### Frontend Enhancements
+- ✅ Animated counter components
+- ✅ Dark/Light theme toggle
+- ✅ Enhanced visual indicators
+- ✅ Smooth hover animations
+- ✅ Real-time timer updates
+- ✅ Professional color schemes
 
-## API Endpoints
+### Backend Improvements  
+- ✅ New simulation endpoints
+- ✅ Enhanced error handling
+- ✅ Detailed logging with emojis
+- ✅ Agent summary statistics
+- ✅ Reset functionality
 
-### GET /api/health
-Health check endpoint
+### Demo Infrastructure
+- ✅ One-command launcher script
+- ✅ Automated simulation script
+- ✅ Comprehensive demo guide
+- ✅ Test data generation
+- ✅ Quick reset capabilities
 
-**Response:**
-```json
-{
-  "status": "ok",
-  "amiConnected": false
-}
-```
+## 🎯 Perfect for Demonstrations
 
-### GET /api/dashboard
-Get current dashboard state
+This dashboard is now optimized for impressive live presentations:
+- **Reliable**: One-command setup that works every time
+- **Visual**: Smooth animations and professional design
+- **Interactive**: Real-time updates that wow audiences
+- **Flexible**: Multiple demo scenarios and reset options
+- **Professional**: Enterprise-ready appearance and functionality
 
-**Response:**
-```json
-{
-  "agents": [...],
-  "activeCalls": [...],
-  "queuedCalls": [...],
-  "queueStats": {...}
-}
-```
+---
 
-### POST /api/simulate-call
-Simulate an incoming call (simulation mode)
+## 🎉 Ready to Impress!
 
-**Request Body:**
-```json
-{
-  "queue": "Sales",
-  "callerNumber": "555-1234"
-}
-```
+Your Call Center Dashboard is now fully optimized for stunning live demonstrations. The combination of smooth animations, real-time updates, and professional design will showcase the power of modern web applications.
 
-### POST /api/simulate-answer
-Simulate agent answering a call (simulation mode)
+**Start your demo**: `npm run start`  
+**Run simulation**: `npm run demo`  
+**View dashboard**: http://localhost:5173
 
-**Request Body:**
-```json
-{
-  "callId": "SIM-xxx",
-  "agentExtension": "101"
-}
-```
-
-### POST /api/simulate-hangup
-Simulate call hangup (simulation mode)
-
-**Request Body:**
-```json
-{
-  "callId": "SIM-xxx"
-}
-```
-
-## Socket.io Events
-
-### Client Receives
-
-#### dashboard-update
-Real-time dashboard updates
-
-**Payload:**
-```json
-{
-  "activeCalls": [...],
-  "queuedCalls": [...],
-  "queueStats": {...},
-  "timestamp": "2024-01-01T00:00:00.000Z"
-}
-```
-
-#### ami-status
-AMI connection status changes
-
-**Payload:**
-```json
-{
-  "connected": true
-}
-```
-
-## Project Structure
-
-```
-.
-├── server/
-│   └── index.js                 # Express + Socket.io server
-├── src/
-│   ├── components/
-│   │   ├── Dashboard.tsx        # Main dashboard component
-│   │   ├── StatsCard.tsx        # Metric cards
-│   │   ├── QueueChart.tsx       # Bar chart component
-│   │   ├── AgentList.tsx        # Agent status list
-│   │   └── CallList.tsx         # Call display component
-│   ├── App.tsx                  # Root component
-│   └── main.tsx                 # Entry point
-├── asterisk-ami-config.md       # AMI configuration guide
-├── .env.example                 # Environment variables template
-└── README.md                    # This file
-```
-
-## Database Schema
-
-### agents
-- `id`: UUID primary key
-- `name`: Agent display name
-- `extension`: Agent extension number
-- `status`: Current status
-- `current_call_id`: Reference to active call
-- `login_time`: Login timestamp
-- `updated_at`: Last update timestamp
-
-### calls
-- `id`: UUID primary key
-- `call_id`: Asterisk unique call ID
-- `caller_number`: Caller phone number
-- `queue`: Queue name
-- `status`: Call status
-- `agent_id`: Assigned agent
-- `queue_time`: Time in queue (seconds)
-- `talk_time`: Call duration (seconds)
-- `wait_start`: Queue entry time
-- `answered_at`: Answer timestamp
-- `ended_at`: End timestamp
-
-### queue_stats
-- `id`: UUID primary key
-- `queue`: Queue name
-- `calls_received`: Total calls
-- `calls_answered`: Answered calls
-- `calls_abandoned`: Abandoned calls
-- `avg_wait_time`: Average wait time
-- `avg_talk_time`: Average talk time
-- `timestamp`: Stats timestamp
-
-## Troubleshooting
-
-### Backend won't connect to Asterisk
-1. Verify AMI is enabled in Asterisk
-2. Check AMI credentials in `.env`
-3. Ensure firewall allows port 5038
-4. Review `asterisk-ami-config.md`
-
-### Frontend not receiving updates
-1. Check Socket.io connection in browser console
-2. Verify VITE_SOCKET_URL in `.env`
-3. Ensure backend server is running
-4. Check CORS settings
-
-### Charts not updating
-1. Verify Chart.js is installed
-2. Check browser console for errors
-3. Ensure data is being received via Socket.io
-
-## Production Deployment
-
-1. Set `NODE_ENV=production`
-2. Configure production Supabase credentials
-3. Set up proper Asterisk AMI security (see `asterisk-ami-config.md`)
-4. Use a process manager (PM2, systemd)
-5. Set up reverse proxy (nginx, Apache)
-6. Enable HTTPS/WSS for Socket.io
-7. Configure firewall rules
-
-### Example PM2 Configuration
-
-```bash
-# Start backend
-pm2 start server/index.js --name call-center-backend
-
-# Serve frontend (after build)
-pm2 start "npx serve -s dist -l 5173" --name call-center-frontend
-```
-
-## License
-
-MIT
-
-## Support
-
-For issues and questions, please refer to the documentation files:
-- `README.md` - This file
-- `asterisk-ami-config.md` - Asterisk configuration guide
+Good luck with your presentation! 🚀

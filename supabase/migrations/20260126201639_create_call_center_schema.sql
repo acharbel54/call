@@ -154,9 +154,10 @@ CREATE POLICY "Allow insert access to queue_stats"
   WITH CHECK (true);
 
 -- Insert sample agents
-INSERT INTO agents (name, extension, status) VALUES
-  ('John Smith', '101', 'available'),
-  ('Sarah Johnson', '102', 'available'),
-  ('Mike Wilson', '103', 'available'),
-  ('Emily Brown', '104', 'paused')
+INSERT INTO agents (extension, name, status) VALUES
+('101', 'Aminata', 'available'),
+('102', 'Cheikh', 'available'),
+('103', 'Fatou', 'available'),
+('104', 'Moussa', 'available'),
+('105', 'Coumba', 'available')
 ON CONFLICT (extension) DO NOTHING;

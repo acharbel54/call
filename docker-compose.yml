@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  asterisk:
+    build: ./docker-asterisk
+    container_name: call-center-asterisk
+    ports:
+      - "5038:5038"    # AMI port
+      - "5060:5060/udp" # SIP port
+      - "10000-10100:10000-10100/udp" # RTP ports
+    volumes:
+      - ./docker-asterisk/asterisk-config:/etc/asterisk
+      - asterisk-logs:/var/log/asterisk
+      - asterisk-lib:/var/lib/asterisk
+      - asterisk-spool:/var/spool/asterisk
+    restart: unless-stopped
+    networks:
+      - call-center
+
+networks:
+  call-center:
+    driver: bridge
+
+volumes:
+  asterisk-logs:
+  asterisk-lib:
+  asterisk-spool:
